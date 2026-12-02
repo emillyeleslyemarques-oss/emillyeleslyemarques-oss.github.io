@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Emillye Leslye Marques – Desenvolvedora Web Júnior</title>
+<meta name="description" content="Portfólio de Emillye Leslye Marques: front-end, PHP, Node.js e MySQL.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F2FF;--surface:#FFFFFF;--ink:#1D1646;--muted:#5A5483;--line:#D9D4F2;
+  --violet:#5233F2;--mint:#1F9E7A;--pink:#E0457B;--code-bg:#1D1646;--code-ink:#EDEAFF;
+  --h:'Bricolage Grotesque','Trebuchet MS',system-ui,sans-serif;
+  --b:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --m:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#120E2B;--surface:#1B1640;--ink:#EDEAFF;--muted:#A9A3D6;--line:#352E69;--violet:#9C86FF;--mint:#5FE0B8;--pink:#FF8FB1;--code-bg:#0B0820;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#120E2B;--surface:#1B1640;--ink:#EDEAFF;--muted:#A9A3D6;--line:#352E69;--violet:#9C86FF;--mint:#5FE0B8;--pink:#FF8FB1;--code-bg:#0B0820;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.65 var(--b)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.25rem}
+nav{display:flex;gap:1.4rem;justify-content:flex-end;padding:1.2rem 0;font-weight:500}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:center;padding:2.5rem 0 4rem}
+h1{font:800 clamp(2.6rem,7vw,4.6rem)/1 var(--h);letter-spacing:-.03em;margin:0 0 1rem}
+.role{font:500 1.25rem/1.4 var(--h);color:var(--violet);margin:0 0 1rem}
+.lead{max-width:34rem;color:var(--muted);margin:0 0 1.6rem}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{display:inline-block;padding:.75rem 1.3rem;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink)}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn:hover{transform:translateY(-2px)}
+.code{background:var(--code-bg);color:var(--code-ink);border-radius:18px;padding:1.4rem 1.5rem;font:400 .92rem/1.75 var(--m);overflow-x:auto;box-shadow:10px 10px 0 var(--violet)}
+.code .k{color:#C4B5FF}.code .s{color:#7CF0C9}.code .p{color:#FF9DBD}.code .c{color:#8C86B8}
+section{padding:3.2rem 0;border-top:1px solid var(--line)}
+h2{font:700 clamp(1.7rem,4vw,2.3rem)/1.15 var(--h);letter-spacing:-.02em;margin:0 0 1.4rem}
+.about{max-width:42rem}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem}
+.skills div{border-left:4px solid var(--violet);padding:.2rem 0 .2rem 1rem}
+.skills div:nth-child(2){border-color:var(--mint)}
+.skills div:nth-child(3){border-color:var(--pink)}
+.skills div:nth-child(4){border-color:var(--ink)}
+h3{font:700 1.15rem/1.3 var(--h);margin:0 0 .5rem}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;padding:0;margin:0;list-style:none}
+.tags li{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.15rem .6rem;font:400 .88rem/1.6 var(--m)}
+.project{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1.8rem;display:grid;grid-template-columns:1.2fr 1fr;gap:2rem}
+.project h3{font-size:1.6rem}
+.project ul{margin:.8rem 0 1.2rem;padding-left:1.2rem}
+.project li{margin:.25rem 0}
+.timeline{list-style:none;padding:0;margin:0;display:grid;gap:1.4rem}
+.timeline li{padding-left:1.4rem;border-left:3px solid var(--line);position:relative}
+.timeline li::before{content:"";position:absolute;left:-8px;top:.45rem;width:13px;height:13px;border-radius:50%;background:var(--violet)}
+.timeline small{color:var(--muted);display:block}
+.contact{text-align:left}
+.contact p{max-width:34rem;color:var(--muted)}
+footer{padding:2rem 0 3rem;color:var(--muted);font-size:.9rem}
+@media (max-width:760px){
+  .hero,.project{grid-template-columns:1fr}
+  nav{justify-content:flex-start;flex-wrap:wrap}
+  .code{box-shadow:6px 6px 0 var(--violet)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav aria-label="Principal">
+    <a href="#sobre">Sobre</a><a href="#habilidades">Habilidades</a><a href="#projeto">Projeto</a><a href="#formacao">Formação</a><a href="#contato">Contato</a>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <h1>Emillye Leslye Marques</h1>
+      <p class="role">Desenvolvedora web júnior: front-end, PHP, Node.js e MySQL</p>
+      <p class="lead">Estudante de Informática para Internet no Senac Penha, em busca da primeira oportunidade em TI. Construo sites completos, da interface ao banco de dados.</p>
+      <div class="btns">
+        <a class="btn main" href="https://github.com/emillyeleslyemarques-oss" target="_blank" rel="noopener">Ver meu GitHub</a>
+        <a class="btn" href="mailto:emillyeleslyemarques@gmail.com">Enviar e-mail</a>
+      </div>
+    </div>
+    <pre class="code" aria-label="Resumo em código"><span class="k">const</span> emillye = {
+  <span class="p">cidade</span>: <span class="s">"São Paulo, SP"</span>,
+  <span class="p">curso</span>: <span class="s">"Informática para Internet"</span>,
+  <span class="p">frontEnd</span>: [<span class="s">"HTML5"</span>, <span class="s">"CSS3"</span>, <span class="s">"JavaScript"</span>],
+  <span class="p">backEnd</span>: [<span class="s">"PHP"</span>, <span class="s">"Node.js"</span>],
+  <span class="p">banco</span>: <span class="s">"MySQL"</span>,
+  <span class="p">aprendendo</span>: [<span class="s">"POO"</span>, <span class="s">"Python"</span>],
+  <span class="p">buscando</span>: <span class="s">"estágio ou vaga júnior"</span>
+};</pre>
+  </header>
+
+  <section id="sobre" class="about">
+    <h2>Sobre mim</h2>
+    <p>Desde março de 2026 estudo o Técnico em Informática para Internet no Senac Penha. Gosto de transformar uma ideia em algo que as pessoas conseguem usar: página, busca, cadastro, login.</p>
+    <p>Aprendo rápido, gosto de trabalhar em equipe e cuido dos detalhes da interface. Meus projetos ficam publicados no GitHub.</p>
+  </section>
+
+  <section id="habilidades">
+    <h2>Habilidades</h2>
+    <div class="skills">
+      <div><h3>Front-end</h3><ul class="tags"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>UX/UI</li></ul></div>
+      <div><h3>Back-end</h3><ul class="tags"><li>PHP</li><li>Node.js</li><li>POO (aprendendo)</li><li>Python (aprendendo)</li></ul></div>
+      <div><h3>Banco de dados</h3><ul class="tags"><li>MySQL</li><li>SQL</li></ul></div>
+      <div><h3>Ferramentas</h3><ul class="tags"><li>Git</li><li>GitHub</li></ul></div>
+    </div>
+  </section>
+
+  <section id="projeto">
+    <h2>Projeto em destaque</h2>
+    <article class="project">
+      <div>
+        <h3>Aluga-se Histórias</h3>
+        <p>Projeto Integrador do Senac: um site de aluguel de livros feito do front-end ao banco de dados.</p>
+        <ul>
+          <li>Catálogo com busca e filtros por categoria</li>
+          <li>Página de detalhes de cada livro</li>
+          <li>Cadastro e login de usuários</li>
+        </ul>
+        <a class="btn main" href="https://github.com/emillyeleslyemarques-oss" target="_blank" rel="noopener">Ver código no GitHub</a>
+      </div>
+      <div>
+        <h3>Tecnologias</h3>
+        <ul class="tags"><li>PHP</li><li>MySQL</li><li>HTML5</li><li>CSS3</li><li>JavaScript</li></ul>
+      </div>
+    </article>
+  </section>
+
+  <section id="formacao">
+    <h2>Formação e atividades</h2>
+    <ol class="timeline">
+      <li><h3>Técnico em Informática para Internet</h3><small>Senac Penha · março/2026 até junho/2027 (previsto)</small></li>
+      <li><h3>Fórum ABEINFO, congressista</h3><small>IIMA / ABEINFO · 05/05/2026 · 7 horas</small>Palestras e casos práticos sobre LGPD, compliance, dados para IA e transformação digital.</li>
+    </ol>
+  </section>
+
+  <section id="contato" class="contact">
+    <h2>Vamos conversar?</h2>
+    <p>Estou aberta a estágio, Jovem Aprendiz e vagas júnior em desenvolvimento web.</p>
+    <div class="btns">
+      <a class="btn main" href="mailto:emillyeleslyemarques@gmail.com">emillyeleslyemarques@gmail.com</a>
+      <a class="btn" href="https://github.com/emillyeleslyemarques-oss" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </section>
+
+  <footer>© 2026 Emillye Leslye Marques · São Paulo, SP</footer>
+</div>
+</body>
+</html>
